@@ -21,5 +21,5 @@
 
 手書き計算<br>
 <a href="https://mkomakonkon.github.io/misc/%E8%84%B3%E3%83%88%E3%83%AC/手書き計算.html">
-  <img src="https://raw.githubusercontent.com/mkomakonkon/misc/main/%E8%84%B3%E3%83%88%E3%83%AC/picture/%E3%81%8B%E3%81%8D%E3%81%A8%E3%82%8A%E7%B7%B4%E7%BF%92.png" width="400">
+  <img src="https://raw.githubusercontent.com/mkomakonkon/misc/main/%E8%84%B3%E3%83%88%E3%83%AC/picture/手書き計算.png" width="400">
 </a>
