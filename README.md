@@ -1,6 +1,6 @@
 算数の練習<br>
-<a href="https://mkomakonkon.github.io/misc/脳トレ/V12_%E7%AE%97%E6%95%B0%E3%81%AE%E7%B7%B4%E7%BF%92.html">
-  <img src="https://github.com/mkomakonkon/misc/blob/main/脳トレ/picture/%E7%AE%97%E6%95%B0%E3%81%AE%E7%B7%B4%E7%BF%92.png" width="400">
+<a href="https://mkomakonkon.github.io/misc/脳トレ/V12_算数の練習.html">
+  <img src="https://github.com/mkomakonkon/misc/blob/main/脳トレ/picture/算数の練習.png" width="400">
 </a>
 
 脳トレ広場<br>
