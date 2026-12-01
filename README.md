@@ -10,7 +10,7 @@
 
 オセロ<br>
 <a href="https://mkomakonkon.github.io/misc/脳トレ/脳トレ_オセロ.html">
-  <img src="https://github.com/mkomakonkon/misc/blob/main/脳トレ/picture/脳トレ_オセロ.png" width="400">
+  <img src="https://github.com/mkomakonkon/misc/blob/main/脳トレ/picture/オセロ.png" width="400">
 </a>
 
 かきとり練習<br>
