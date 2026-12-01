@@ -130,6 +130,7 @@ h1{font-size:3rem;margin:.4rem 0 0;color:#23506b;text-align:center}
   var S = load();
   if (!S.lv.vadd) S.lv.vadd = 1; if (!S.lv.vsub) S.lv.vsub = 1; if (!S.vsubV2){ S.lv.vsub = 1; S.vsubV2 = 1; }
   if (!S.vaddV2){ S.lv.vadd = 1; S.vaddV2 = 1; }
+  if (!S.vcountV2){ S.vcount = 2; S.vcountV2 = 1; }
   if (!S.prog) S.prog = { add:0, sub:0, vadd:0, vsub:0 }; if (S.bgm == null) S.bgm = 1;
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 
@@ -530,7 +531,7 @@ var SONGS = [
 
   /* ================= 作業画面 ================= */
   var page = null;
-  function vn(){ return (S.vcount === 2 || window.innerHeight < 820) ? 2 : 3; }
+  function vn(){ return (S.vcount === 3 && window.innerHeight >= 820) ? 3 : 2; }   /* ひっ算は ふだん 2もん（文字を 大きく するため） */
   function setMsg(s){ $("wtitle").textContent = s; }
   function newPage(mode){
     var vert = mode === "vadd" || mode === "vsub";
@@ -706,7 +707,7 @@ var SONGS = [
     $("l_vsub").textContent = "19 − 6 のように たてに ならべます（Lv " + S.lv.vsub + "：" + LVSNAME[S.lv.vsub] + "）" + rest("vsub");
     $("b_voice").textContent = S.voice ? "🔊 声 ON" : "🔊 声 OFF";
     $("b_bgm").textContent = S.bgm ? "♪ BGM ON" : "♪ BGM OFF";
-    $("b_vn").textContent = "ひっ算 " + (S.vcount === 2 ? 2 : 3) + "もん";
+    $("b_vn").textContent = "ひっ算 " + (S.vcount === 3 ? 3 : 2) + "もん";
     $("b_fs").textContent = "文字 " + ["小","ふつう","大"][S.fs];
     document.documentElement.className = "fs" + S.fs;
   }
@@ -716,7 +717,7 @@ var SONGS = [
   $("m_mix").addEventListener("click", function(){ start("mix"); });
   $("m_v").addEventListener("click", function(){ start("vadd"); });
   $("m_vs").addEventListener("click", function(){ start("vsub"); });
-  $("b_vn").addEventListener("click", function(){ S.vcount = S.vcount === 2 ? 3 : 2; save(); renderMenu(); });
+  $("b_vn").addEventListener("click", function(){ S.vcount = S.vcount === 3 ? 2 : 3; save(); renderMenu(); });
   $("b_bgm").addEventListener("click", function(){ S.bgm = S.bgm ? 0 : 1; save(); renderMenu(); });
   $("b_voice").addEventListener("click", function(){ S.voice = S.voice ? 0 : 1; save(); renderMenu(); if (S.voice) speak("声を出します"); });
   $("b_fs").addEventListener("click", function(){ S.fs = (S.fs + 1) % 3; save(); renderMenu(); });
