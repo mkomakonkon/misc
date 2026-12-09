@@ -59,6 +59,11 @@ h1 span{color:#e8742a}
 .card.matched{background:#c8e6c9;border-color:var(--ok);color:var(--ink)}
 .ob{background:#fff;border:4px solid #8aa4b3;border-radius:1rem;padding:0;line-height:1;display:flex;align-items:center;justify-content:center}
 .ob.miss,.cat.miss,.opt.miss{opacity:.3;pointer-events:none}
+.card .face{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:10%}
+.card .fi{width:100%;height:100%}
+.card .fn{font-weight:900;line-height:1.1;white-space:nowrap;color:#000;letter-spacing:-.02em}
+.ob .oi{width:94%;height:94%}
+.ob{border-color:#455a64}
 .pad{border:6px solid rgba(0,0,0,.25);border-radius:1.4rem;opacity:.7;transition:opacity .1s,transform .1s}
 .pad.lit{opacity:1;transform:scale(1.12);border-color:#fff;border-width:14px;box-shadow:0 0 0 10px #000,0 0 40px 18px rgba(255,255,255,.95);filter:brightness(1.2);z-index:2;position:relative}
 .item{background:#fff;border:4px solid #8aa4b3;border-radius:1.5rem;padding:.4rem 2.5rem;text-align:center}
@@ -563,28 +568,67 @@ var SONGS = [
     board();
   }});
 
+  /* ---------- 見やすい絵（目が悪くても見分けやすいよう、太い線・はっきりした形と色） ---------- */
+  var SK = ' stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+  var ICONS = [
+    { id:"apple", mName:"葉っぱのない", m:function(c){ return '<path d="M50 30C30 18 10 30 14 55C18 80 35 94 50 86C65 94 82 80 86 55C90 30 70 18 50 30Z" fill="'+c+'"/>'; }, name:"りんご", col:"#e53935", alt:"#fdd835", altName:"きいろ",
+      d:function(c){ return '<path d="M50 30C30 18 10 30 14 55C18 80 35 94 50 86C65 94 82 80 86 55C90 30 70 18 50 30Z" fill="'+c+'"/><path d="M50 30L54 10" fill="none"/><path d="M55 20C63 8 80 8 84 12C78 24 62 26 55 20Z" fill="#43a047"/>'; } },
+    { id:"fish", mName:"しっぽのない", m:function(c){ return '<ellipse cx="44" cy="50" rx="34" ry="24" fill="'+c+'"/><circle cx="28" cy="44" r="9" fill="#fff"/><circle cx="26" cy="44" r="4" fill="#111"/>'; }, name:"さかな", col:"#1e88e5", alt:"#fb8c00", altName:"オレンジ", mirror:true,
+      d:function(c){ return '<path d="M70 50L95 28L95 72Z" fill="'+c+'"/><ellipse cx="44" cy="50" rx="34" ry="24" fill="'+c+'"/><circle cx="28" cy="44" r="9" fill="#fff"/><circle cx="26" cy="44" r="4" fill="#111"/>'; } },
+    { id:"star", name:"ほし", col:"#fdd835", alt:"#1e88e5", altName:"あお",
+      d:function(c){ return '<polygon points="50,6 61.2,36.6 92,38.4 68.1,58 76,89 50,71 24,89 31.9,58 8,38.4 38.8,36.6" fill="'+c+'"/>'; } },
+    { id:"house", mName:"ドアのない", m:function(c){ return '<rect x="20" y="48" width="60" height="44" fill="#ffd54f"/><polygon points="6,52 50,10 94,52" fill="'+c+'"/>'; }, name:"いえ", col:"#8d4b2a", alt:"#1e88e5", altName:"あおい やね", upside:true,
+      d:function(c){ return '<rect x="20" y="48" width="60" height="44" fill="#ffd54f"/><polygon points="6,52 50,10 94,52" fill="'+c+'"/><rect x="40" y="64" width="20" height="28" fill="#5d4037"/>'; } },
+    { id:"tree", mName:"みきのない", m:function(c){ return '<circle cx="50" cy="38" r="32" fill="'+c+'"/>'; }, name:"き", col:"#43a047", alt:"#fb8c00", altName:"オレンジ", upside:true,
+      d:function(c){ return '<rect x="40" y="58" width="20" height="36" fill="#795548"/><circle cx="50" cy="38" r="32" fill="'+c+'"/>'; } },
+    { id:"umbrella", mName:"もち手のない", m:function(c){ return '<path d="M6 54A44 44 0 0 1 94 54Z" fill="'+c+'"/>'; }, name:"かさ", col:"#8e24aa", alt:"#fdd835", altName:"きいろ", upside:true,
+      d:function(c){ return '<path d="M50 52L50 82Q50 94 38 92" fill="none" stroke-width="8"/><path d="M6 54A44 44 0 0 1 94 54Z" fill="'+c+'"/>'; } },
+    { id:"heart", name:"ハート", col:"#ec407a", alt:"#1e88e5", altName:"あお", upside:true,
+      d:function(c){ return '<path d="M50 90C20 68 4 50 8 30C12 10 40 8 50 30C60 8 88 10 92 30C96 50 80 68 50 90Z" fill="'+c+'"/>'; } },
+    { id:"car", mName:"タイヤのない", m:function(c){ return '<path d="M6 72L6 52L22 48L34 28L68 28L82 48L94 54L94 72Z" fill="'+c+'"/><path d="M39 35L64 35L73 48L32 48Z" fill="#e3f2fd"/>'; }, name:"くるま", col:"#fb8c00", alt:"#1e88e5", altName:"あお", mirror:true,
+      d:function(c){ return '<path d="M6 72L6 52L22 48L34 28L68 28L82 48L94 54L94 72Z" fill="'+c+'"/><path d="M39 35L64 35L73 48L32 48Z" fill="#e3f2fd"/><circle cx="28" cy="74" r="12" fill="#333"/><circle cx="72" cy="74" r="12" fill="#333"/>'; } },
+    { id:"onigiri", mName:"のりのない", m:function(c){ return '<path d="M50 8C58 8 94 70 92 82C90 92 10 92 8 82C6 70 42 8 50 8Z" fill="#fff"/>'; }, name:"おにぎり", col:"#111", alt:null, upside:true,
+      d:function(c){ return '<path d="M50 8C58 8 94 70 92 82C90 92 10 92 8 82C6 70 42 8 50 8Z" fill="#fff"/><rect x="34" y="62" width="32" height="30" fill="'+c+'"/>'; } },
+    { id:"cat", mName:"耳のない", m:function(c){ return '<path d="M30 66L2 60M30 72L2 76M70 66L98 60M70 72L98 76" fill="none" stroke-width="4"/><path d="M14 50C14 26 30 16 50 16C70 16 86 26 86 50C86 74 70 92 50 92C30 92 14 74 14 50Z" fill="'+c+'"/><circle cx="35" cy="52" r="9" fill="#fff"/><circle cx="65" cy="52" r="9" fill="#fff"/><circle cx="36" cy="53" r="5" fill="#111" stroke="none"/><circle cx="64" cy="53" r="5" fill="#111" stroke="none"/><path d="M43 63L57 63L50 71Z" fill="#f48fb1" stroke-width="3"/><path d="M50 71Q44 79 38 75M50 71Q56 79 62 75" fill="none" stroke-width="4"/>'; }, name:"ねこ", col:"#607d8b", alt:"#fb8c00", altName:"オレンジ",
+      d:function(c){ return '<path d="M30 66L2 60M30 72L2 76M70 66L98 60M70 72L98 76" fill="none" stroke-width="4"/><path d="M14 48L16 6L40 28L60 28L84 6L86 48C86 74 70 92 50 92C30 92 14 74 14 48Z" fill="'+c+'"/><path d="M21 18L33 29L22 34Z" fill="#f48fb1" stroke="none"/><path d="M79 18L67 29L78 34Z" fill="#f48fb1" stroke="none"/><circle cx="35" cy="52" r="9" fill="#fff"/><circle cx="65" cy="52" r="9" fill="#fff"/><circle cx="36" cy="53" r="5" fill="#111" stroke="none"/><circle cx="64" cy="53" r="5" fill="#111" stroke="none"/><path d="M43 63L57 63L50 71Z" fill="#f48fb1" stroke-width="3"/><path d="M50 71Q44 79 38 75M50 71Q56 79 62 75" fill="none" stroke-width="4"/>'; } },
+    { id:"donut", mName:"あなのない", m:function(c){ return '<circle cx="50" cy="50" r="42" fill="#e0b070"/><circle cx="50" cy="50" r="33" fill="'+c+'" stroke="none"/>'; }, name:"ドーナツ", col:"#f06292", alt:"#6d4c41", altName:"チョコ",
+      d:function(c){ return '<circle cx="50" cy="50" r="42" fill="#e0b070"/><circle cx="50" cy="50" r="33" fill="'+c+'" stroke="none"/><circle cx="50" cy="50" r="14" fill="#fff"/>'; } },
+    { id:"flower", name:"はな", col:"#ffffff", alt:null,
+      d:function(c){ return '<circle cx="50.0" cy="23.0" r="17" fill="'+c+'"/><circle cx="73.4" cy="36.5" r="17" fill="'+c+'"/><circle cx="73.4" cy="63.5" r="17" fill="'+c+'"/><circle cx="50.0" cy="77.0" r="17" fill="'+c+'"/><circle cx="26.6" cy="63.5" r="17" fill="'+c+'"/><circle cx="26.6" cy="36.5" r="17" fill="'+c+'"/><circle cx="50" cy="50" r="16" fill="#fdd835"/>'; } },
+    { id:"snowman", mName:"あたまのない", m:function(c){ return '<circle cx="50" cy="68" r="26" fill="#fff"/><rect x="28" y="44" width="44" height="10" rx="4" fill="'+c+'"/>'; }, name:"ゆきだるま", col:"#e53935", alt:null, upside:true,
+      d:function(c){ return '<circle cx="50" cy="68" r="26" fill="#fff"/><circle cx="50" cy="28" r="20" fill="#fff"/><rect x="28" y="44" width="44" height="10" rx="4" fill="'+c+'"/><circle cx="43" cy="25" r="3.5" fill="#111"/><circle cx="57" cy="25" r="3.5" fill="#111"/>'; } }
+  ];
+  /* tf: "" ふつう / "mirror" 左右反対 / "upside" さかさま */
+  function iconSvg(ic, color, tf){
+    var t = tf === "mirror" ? ' transform="translate(100 0) scale(-1 1)"' : (tf === "upside" ? ' transform="rotate(180 50 50)"' : "");
+    return '<svg viewBox="0 0 100 100" style="width:100%;height:100%;display:block;overflow:visible"><g'+SK+t+'>' + (tf === "miss" ? ic.m : ic.d)(color || ic.col) + '</g></svg>';
+  }
+
   /* 2. 神経衰弱（記憶） */
-  var EM = ["🍎","🐶","🚗","🌸","🐟","⭐","🏠","🍌","🐱","🎵","☂️","🍇","🐘","⚽","🔔","🌙","🍓","🚲","🎈","🍞"];
   GAMES.push({ id:"pairs", icon:"🃏", name:"同じ絵を さがそう", desc:"神経衰弱（記憶）", up:.6, down:.3,
   start:function(L, api){
     var P = [3,4,6,8,10][L-1], cols = [3,4,4,4,5][L-1], rows = Math.ceil(P*2/cols), peek = [6000,5500,5000,4500,4000][L-1];
-    var em = shuffle(EM).slice(0, P), deck = shuffle(em.concat(em)), s = gridSize(cols, rows, 220, 6.2 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+    var ics = shuffle(ICONS).slice(0, P), deck = shuffle(ics.concat(ics)), s = gridSize(cols, rows, 220, 6.2 * parseFloat(getComputedStyle(document.documentElement).fontSize));
     var g = el("div", "cgrid"); setGrid(g, cols, s);
     var first = null, lock = true, matched = 0, cards = [];
-    function up(b){ b.classList.add("up"); b.firstChild.textContent = b.dataset.e; }
-    function down(b){ b.classList.remove("up"); b.firstChild.textContent = "？"; }
-    deck.forEach(function(e){
-      var b = el("button", "card"); b.dataset.e = e; b.style.fontSize = (s*.55) + "px"; b.appendChild(el("span", "", "？"));
+    function up(b){ b.classList.add("up"); b.innerHTML = ""; b.appendChild(b._face); }
+    function down(b){ b.classList.remove("up"); b.innerHTML = ""; b.appendChild(el("span", "", "？")); }
+    deck.forEach(function(ic){
+      var b = el("button", "card"); b.dataset.e = ic.id; b._ic = ic; b.style.fontSize = (s*.55) + "px";
+      var f = el("div", "face"), im = el("div", "fi"); im.innerHTML = iconSvg(ic);
+      f.appendChild(im); b._face = f;
+      down(b);
       b.addEventListener("click", function(){
-        if (lock || b.classList.contains("up")) return;
-        up(b); sTap();
+        if (b.classList.contains("up")){ speak(ic.name, true); return; }
+        if (lock) return;
+        up(b); sTap(); speak(ic.name, true);
         if (!first){ first = b; return; }
         if (first.dataset.e === b.dataset.e){
           first.classList.add("matched"); b.classList.add("matched"); first = null; matched++;
           api.ok(); api.cheer(); api.prog(matched, P); api.msg("そろいました！");
           if (matched === P) api.later(api.done, 1100);
         } else {
-          api.ng("「" + first.dataset.e + "」と「" + b.dataset.e + "」をめくった（ちがう絵）"); sNg(); lock = true; var a = first; first = null; api.msg("ちがいました。よく おぼえましょう");
+          api.ng("「" + first._ic.name + "」と「" + ic.name + "」をめくった（ちがう絵）"); sNg(); lock = true; var a = first; first = null; api.msg("ちがいました。よく おぼえましょう");
           api.later(function(){ down(a); down(b); lock = false; api.msg("同じ絵を 2枚 さがしましょう"); }, 1700);
         }
       });
@@ -595,32 +639,51 @@ var SONGS = [
     var rd = el("button", "btn go", "おぼえたら ここを おしてね");
     rd.style.whiteSpace = "normal"; rd.style.padding = ".6rem 1rem"; rd.style.fontSize = "1.7rem";
     api.stage.appendChild(rd);
-    api.msg("絵を よく見て、おぼえたら ボタンを おしてね");
+    api.msg("絵を よく見て おぼえてね（絵を おすと 名前を いいます）");
     rd.addEventListener("click", function(){ rd.remove(); cards.forEach(down); lock = false; api.msg("同じ絵を 2枚 さがしましょう"); });
   }});
 
-  /* 3. ちがう絵さがし（注意・視覚探索） */
-  var EASY = [["🍎","🐟"],["🚗","🌳"],["🐱","🏠"],["🌞","🌙"],["🍌","⚽"]];
-  var MID = [["🍎","🍅"],["🐶","🐺"],["😀","😃"],["🍊","🍑"],["🐱","🐯"],["🍋","🍌"],["🐭","🐹"],["🌹","🌷"],["🚗","🚕"]];
-  var HARD = [["😀","😄"],["🚕","🚙"],["🌷","🌸"],["🐶","🐕"]];
+  /* 3. ちがう絵さがし（注意・視覚探索）
+     細かい所（目・模様）ではなく、形・色・向きの「大きなちがい」で探します */
   GAMES.push({ id:"odd", icon:"🔍", name:"ちがう絵を さがそう", desc:"1つだけ ちがうものを探す", up:.9, down:.7,
   start:function(L, api){
-    var N = [6,9,12,16,20][L-1], cols = [3,3,4,4,5][L-1], rows = Math.ceil(N/cols), trials = 8, ti = 0, lastp = null;
+    var N = [6,9,12,16,20][L-1], cols = [3,3,4,4,5][L-1], rows = Math.ceil(N/cols), trials = 8, ti = 0, lastId = "";
     api.prog(0, trials);
+    function fill(base, odd, oi){ var a = []; for (var i=0;i<N;i++) a.push(i === oi ? odd : base); return a; }
+    function small(ic, r){ var m = (100 - r) / 2; return '<div style="width:'+r+'%;height:'+r+'%;margin:'+m+'%">' + iconSvg(ic) + '</div>'; }
+    /* どのレベルも「同じ絵の中に 1つだけ ちがう絵」。
+       Lv1-2 絵がまるごとちがう / Lv3 色か大きさ / Lv4-5 大きな部分が1つ欠けている（Lv5は少し小さいも まざる） */
+    function makeTrial(oi){
+      var kind = L <= 2 ? "shape" : L === 3 ? pickOne(["color","size"]) : L === 4 ? "miss" : pickOne(["miss","miss","size2"]);
+      var pool = ICONS.filter(function(x){
+        if (x.id === lastId) return false;
+        if (kind === "color") return !!x.alt;
+        if (kind === "miss") return !!x.m;
+        return true;
+      });
+      var ic = pickOne(pool); lastId = ic.id;
+      if (kind === "shape"){
+        var other = pickOne(ICONS.filter(function(x){ return x.id !== ic.id && x.col !== ic.col; }));
+        if (Math.random() < .5){ var tmp = ic; ic = other; other = tmp; }
+        return { cells:fill(iconSvg(ic), iconSvg(other), oi), baseName:ic.name, oddName:other.name };
+      }
+      if (kind === "color") return { cells:fill(iconSvg(ic), iconSvg(ic, ic.alt), oi), baseName:ic.name, oddName:ic.altName + "の" + ic.name };
+      if (kind === "miss") return { cells:fill(iconSvg(ic), iconSvg(ic, null, "miss"), oi), baseName:ic.name, oddName:ic.mName + ic.name };
+      if (kind === "size2") return { cells:fill(iconSvg(ic), small(ic, 72), oi), baseName:ic.name, oddName:"すこし小さい" + ic.name };
+      return { cells:fill(iconSvg(ic), small(ic, 55), oi), baseName:ic.name, oddName:"小さい" + ic.name };
+    }
     function trial(){
-      var pool = L <= 2 ? EASY : (L <= 4 ? MID : MID.concat(HARD)), p;
-      do { p = pickOne(pool); } while (p === lastp && pool.length > 1); lastp = p;
-      var flip = Math.random() < .5, base = flip ? p[1] : p[0], odd = flip ? p[0] : p[1], oi = rnd(0, N-1), s = gridSize(cols, rows), got = false;
+      var oi = rnd(0, N-1), p = makeTrial(oi), s = gridSize(cols, rows), got = false;
       var st = api.stage; st.innerHTML = ""; api.msg("1つだけ ちがう絵を さがそう");
       var g = el("div", "cgrid"); setGrid(g, cols, s);
       for (var i=0;i<N;i++){
         (function(i){
-          var b = el("button", "ob", i === oi ? odd : base); b.style.fontSize = (s*.6) + "px";
+          var b = el("button", "ob"), im = el("div", "oi"); im.innerHTML = p.cells[i]; b.appendChild(im);
           b.addEventListener("click", function(){
             if (got) return;
             if (i === oi){ got = true; api.ok(); api.cheer(); ti++; api.prog(ti, trials); api.msg("正解です！"); b.style.borderColor = "#2e7d32"; b.style.background = "#c8e6c9";
               if (ti >= trials) api.later(api.done, 1000); else api.later(trial, 1000); }
-            else { api.ng("まわりと同じ「" + base + "」を選んだ（ちがう絵は「" + odd + "」）"); api.oops(); b.classList.add("miss"); api.msg("ちがいます。もう一度 さがしましょう"); }
+            else { api.ng("まわりと同じ「" + p.baseName + "」を選んだ（ちがう絵は「" + p.oddName + "」）"); api.oops(); b.classList.add("miss"); api.msg("ちがいます。もう一度 さがしましょう"); }
           });
           g.appendChild(b);
         })(i);
