@@ -29,14 +29,16 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <button class="mb" data-c="div">わり算 <small>12 ÷ 6</small></button>
 <button class="mb" data-c="sub">ひきざん <small>15 − 9</small></button>
 <button class="mb" data-c="add">たしざん <small>9 + 7</small></button>
+<p style="margin:0;font-size:20px;opacity:.6">12月13日 4ばん</p>
 </div>
 
 <style>
 main{max-width:960px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:8px;padding:8px 14px 10px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.top button,.bottom button{background:#fff;border-radius:999px;padding:4px 20px;font-size:24px;min-height:52px;box-shadow:0 3px 0 #c6dcee}
+.prob button{position:absolute;top:8px;background:var(--bg);border-radius:999px;padding:4px 16px;font-size:22px;min-height:48px;font-weight:700}
+#backBtn{left:8px}#hintBtn{right:8px}
+.bottom button{background:#fff;border-radius:999px;padding:4px 20px;font-size:24px;min-height:52px;box-shadow:0 3px 0 #c6dcee}
 .lv{font-size:22px}
-.prob{text-align:center;font-weight:900;font-size:clamp(48px,min(12vw,9vh),110px);line-height:1.05;background:#fff;border-radius:28px;padding:4px 8px;box-shadow:0 4px 0 #c6dcee}
+.prob{position:relative;text-align:center;font-weight:900;font-size:clamp(48px,min(12vw,9vh),110px);line-height:1.05;background:#fff;border-radius:28px;padding:4px 8px;box-shadow:0 4px 0 #c6dcee}
 .mark{position:fixed;top:0;left:0;right:0;bottom:0;z-index:4;display:none;align-items:center;justify-content:center;pointer-events:none}
 .mark.on{display:flex}
 .mark svg{width:min(80vw,70vh);height:min(80vw,70vh)}
@@ -62,7 +64,7 @@ main{max-width:960px;margin:0 auto;min-height:100%;display:flex;flex-direction:c
 .msg{text-align:center;font-size:clamp(26px,min(4.6vw,3.8vh),40px);min-height:1.4em;line-height:1.3}
 .msg b{color:var(--red);font-size:1.2em}
 .choices{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);flex-wrap:wrap;margin-top:auto}
-.ch{width:clamp(100px,min(22vw,14vh),170px);height:clamp(100px,min(22vw,14vh),170px);border-radius:50%;font-size:clamp(50px,min(10vw,7vh),90px);font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.ch{padding:0;display:flex;align-items:center;justify-content:center;line-height:1;width:clamp(100px,min(22vw,14vh),170px);height:clamp(100px,min(22vw,14vh),170px);border-radius:50%;font-size:clamp(50px,min(10vw,7vh),90px);font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.15)}
 .ch:nth-child(1){background:var(--sky)}.ch:nth-child(2){background:var(--yel)}.ch:nth-child(3){background:var(--pink)}
 .ch:active{transform:translateY(4px)}
 .ch:disabled{background:#d5d9df;color:#8a919c;box-shadow:none}
@@ -71,12 +73,7 @@ main{max-width:960px;margin:0 auto;min-height:100%;display:flex;flex-direction:c
 .toast.on{opacity:1}
 </style>
 <main id="game" hidden>
-<div class="top">
-<button id="backBtn">もどる</button>
-<span class="lv" id="lv"></span>
-<button id="hintBtn">ヒント</button>
-</div>
-<div class="prob" id="prob"></div>
+<div class="prob" id="prob"><button id="backBtn">もどる</button><span id="probTxt"></span><button id="hintBtn">ヒント</button></div>
 <div class="pic" id="pic"></div>
 <button class="act" id="actBtn"></button>
 <div class="msg" id="msg"></div>
@@ -489,16 +486,16 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
     var pic = $('pic'),
       H = window.innerHeight,
       de = document.documentElement;
-    var b = course === 'div' ? 56 : 76;
+    var b = course === 'div' ? 66 : 86;
+    var ch = $('choices');
     for (; b >= 20; b -= 3) {
       pic.style.setProperty('--b', b + 'px');
-      if (de.scrollHeight <= H + 1) break;
+      if (ch.getBoundingClientRect().bottom + (window.pageYOffset || 0) <= H - 6) break;
     }
   };
   var draw = function draw() {
     var cs = CS();
-    $('lv').textContent = LV[cs.lv];
-    $('prob').textContent = P.txt;
+    $('probTxt').textContent = P.txt;
     $('vcBtn').textContent = S.voice ? 'こえ：あり' : 'こえ：なし';
     $('sndBtn').textContent = S.snd ? 'おと：あり' : 'おと：なし';
     $('bgmBtn').textContent = S.bgm ? '♪ 音楽：あり' : '♪ 音楽：なし';
@@ -700,7 +697,7 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
     draw();
     say(guideText()[1]);
   };
-  $('prob').onclick = function () {
+  $('probTxt').onclick = function () {
     return say(P.voice);
   };
   $('choices').addEventListener('click', function (e) {
