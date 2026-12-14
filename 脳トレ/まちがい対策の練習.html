@@ -29,7 +29,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <button class="mb" data-c="div">わり算 <small>12 ÷ 6</small></button>
 <button class="mb" data-c="sub">ひきざん <small>15 − 9</small></button>
 <button class="mb" data-c="add">たしざん <small>9 + 7</small></button>
-<p style="margin:0;font-size:20px;opacity:.6">12月13日 4ばん</p>
+<button id="famBtn" style="background:#fff;border-radius:999px;padding:8px 26px;font-size:22px;min-height:52px;box-shadow:0 3px 0 #c6dcee">家族の方へ：きろく</button>
+<p style="margin:0;font-size:20px;opacity:.6">12月14日 2ばん</p>
 </div>
 
 <style>
@@ -86,18 +87,38 @@ main{max-width:960px;margin:0 auto;min-height:100%;display:flex;flex-direction:c
 </div>
 </main>
 <div class="mark" id="mark"></div>
+<style>
+.rest{position:fixed;top:0;left:0;right:0;bottom:0;background:#fff8e1;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px;text-align:center}
+.rest p{margin:0}
+#restTitle{font-size:clamp(40px,8vw,64px);font-weight:900}
+#restText{font-size:clamp(26px,4.5vw,36px)}
+#restCount{font-size:clamp(48px,9vw,80px);font-weight:900;color:var(--blue)}
+.rest button{background:var(--yel);border-radius:999px;padding:18px 50px;font-size:clamp(34px,6vw,48px);font-weight:900;box-shadow:0 6px 0 #e0a800}
+#restMore{background:#fff;box-shadow:0 6px 0 #c6dcee}
+.rest.alarm{animation:al 1s infinite alternate}@keyframes al{from{background:#b9f0b0}to{background:#fff3a0}}
+.pulse{animation:pu .8s infinite alternate}@keyframes pu{to{transform:scale(1.08)}}
+</style>
+<div class="rest" id="rest" hidden><p id="restTitle"></p><p id="restText"></p><p id="restCount"></p><button id="restGo"></button><button id="restMore" hidden></button></div>
 <div class="toast" id="toast"></div>
 
 <style>
 .rec{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);overflow:auto;padding:20px;z-index:6}
 .rec .in{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:16px;font-size:30px}
 .rec button{background:#fff;border-radius:999px;padding:10px 28px;min-height:64px;font-size:28px;box-shadow:0 3px 0 #c6dcee}
-.wl{background:#fff;border-radius:24px;padding:14px 24px;line-height:1.6}
-.wl h2{font-size:32px;margin:0 0 4px}
+.rec .in{font-size:22px}
+.lc{background:#fff;border-radius:20px;padding:12px 20px;line-height:1.6;margin-bottom:14px}
+.lc h2{font-size:26px;margin:0 0 6px}.lc p{margin:0}
+.dr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dd{width:7.5em}.db{height:18px;background:var(--sky);border-radius:9px}
+.gr{padding:8px 0;border-top:2px solid #e3edf5}.gr:first-of-type{border-top:0}
+.lvr{display:flex;align-items:center;gap:12px;margin-top:4px}.lvr button{min-width:64px;min-height:52px;font-size:30px;padding:0;background:var(--bg)}
+.mr{padding:4px 0;border-top:1px solid #eef3f8}
 </style>
 <div class="rec" id="rec" hidden><div class="in">
 <button id="closeRec">もどる</button>
+<h1 style="margin:0;font-size:34px">家族の方へ：練習のきろく</h1>
 <div id="wl"></div>
+<button id="copyBtn">まちがいを 表に コピー</button>
+<p id="copyMsg" style="margin:0;font-size:22px"></p>
 <button id="resetBtn">きろくを けす</button>
 </div></div>
 
@@ -238,11 +259,6 @@ var SONGS = [
   }
 </script>
 <script>
-function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
-function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { var l, n, i, a, u = [], o = !0, f = !1; try { if (i = (e = e.call(r)).next, 0 === t) { if (Object(e) !== e) return; o = !1; } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0); } catch (r) { f = !0, n = r; } finally { try { if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return; } finally { if (f) throw n; } } return u; } }
 {
   var sfxTone = function sfxTone(f, t0, d) {
     var type = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 'sine';
@@ -277,6 +293,17 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
       }
     } catch (e) {}
   };
+  var chime = function chime() {
+    try {
+      unlock();
+      [784, 988, 1175, 1568].forEach(function (f, i) {
+        return sfxTone(f, i * .18, .7, 'sine', .3);
+      });
+    } catch (e) {}
+    try {
+      if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+    } catch (e) {}
+  };
   var duck = function duck(on) {
     try {
       if (AC && musicGain && musicOn) {
@@ -301,7 +328,7 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
     setTimeout(function () {
       try {
         ss.cancel();
-        var u = new SpeechSynthesisUtterance(t);
+        var u = new SpeechSynthesisUtterance(t.replace(/(\d)\s*は/g, '$1 わ'));
         u.lang = 'ja-JP';
         if (jv) u.voice = jv;
         u.rate = .85;
@@ -511,7 +538,17 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
     fit();
   };
   var next = function next() {
+    var now = Date.now();
+    if (sess && !sess.asking && now - sess.start >= sess.limit) {
+      showAsk();
+      return;
+    }
+    if (sess && now - sess.restAt >= REST_EVERY) {
+      showRest();
+      return;
+    }
     P = make();
+    P.t0 = now;
     st = 0;
     outSet = new Set();
     hint = false;
@@ -532,7 +569,8 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
     } else st = all ? total() : st + 1;
     if (course === 'sub') st = outSet.size;
     draw();
-    if (done()) say(guideText()[1]);else if (course === 'div') say("".concat(st, "\u3053\u305A\u3064"));else say("".concat(st));
+    var cnt = course === 'div' ? "".concat(st, "\u3053\u305A\u3064") : "".concat(st);
+    if (done()) say(all && course !== 'div' ? guideText()[1] : cnt + '。　' + guideText()[1]);else say(cnt);
   };
   var mark = function mark(ok) {
     var m = $('mark');
@@ -568,6 +606,14 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
     course = c;
     okRun = 0;
     ngRun = 0;
+    var now = Date.now();
+    if (!sess || now - (sess.last || sess.start) > 30 * 60000) sess = {
+      start: now,
+      restAt: now,
+      last: now,
+      limit: HOUR,
+      asking: false
+    };
     try {
       unlock();
       bgm();
@@ -577,21 +623,134 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
     $('game').hidden = false;
     next();
   };
+  var addLog = function addLog() {
+    if (P.logged) return;
+    P.logged = true;
+    S.log.push({
+      t: Date.now(),
+      c: course,
+      p: P.txt.replace('？', P.ans),
+      ok: !P.pick,
+      pick: P.pick || [],
+      sec: Math.min(120, Math.round((Date.now() - P.t0) / 1000))
+    });
+    if (S.log.length > 3000) S.log = S.log.slice(-3000);
+  };
   var rec = function rec() {
-    $('wl').innerHTML = ['div', 'sub', 'add'].map(function (k) {
-      var c = S.c[k],
-        w = Object.keys(c.wrong).map(function (t) {
-          return [t, c.wrong[t]];
-        });
-      return "<div class=\"wl\"><h2>".concat(NAME[k], "\u3000\u25CB ").concat(c.ok, "\u3000\xD7 ").concat(c.ng, "</h2>").concat(w.length ? w.map(function (_ref) {
-        var _ref2 = _slicedToArray(_ref, 2),
-          t = _ref2[0],
-          r = _ref2[1];
-        return "".concat(t.replace('？', r.ans), "\uFF08").concat(r.n, "\u304B\u3044\u30FB\u3048\u3089\u3093\u3060\u6570 ").concat(r.picked.join('、'), "\uFF09");
-      }).join('<br>') : 'まちがいは ありません', "</div>");
-    }).join('');
+    var L = S.log,
+      days = {},
+      order = [];
+    L.forEach(function (e) {
+      var k = dkey(e.t);
+      if (!days[k]) {
+        days[k] = {
+          t: e.t,
+          sec: 0,
+          n: 0,
+          ok: 0
+        };
+        order.push(k);
+      }
+      var d = days[k];
+      d.sec += e.sec;
+      d.n++;
+      if (e.ok) d.ok++;
+    });
+    var td = days[dkey(Date.now())] || {
+      sec: 0,
+      n: 0,
+      ok: 0
+    };
+    var h = "<div class=\"lc\"><h2>\u304D\u3087\u3046\u306E\u7DF4\u7FD2</h2><p>".concat(mins(td.sec), "\u3000").concat(td.n, "\u554F\u30001\u56DE\u76EE\u3067\u6B63\u89E3 ").concat(pct(td.ok, td.n), "</p></div>");
+    var rc7 = order.slice(-7).reverse();
+    var mx = 1;
+    rc7.forEach(function (k) {
+      return mx = Math.max(mx, days[k].sec);
+    });
+    h += "<div class=\"lc\"><h2>\u3053\u3053\u6700\u8FD1\u306E\u7DF4\u7FD2\uFF08\u7DF4\u7FD2\u3057\u305F\u65E5 ".concat(order.length, "\u65E5\uFF09</h2>") + (rc7.length ? rc7.map(function (k) {
+      var d = days[k],
+        dt = new Date(d.t);
+      return "<div class=\"dr\"><span class=\"dd\">".concat(dt.getMonth() + 1, "/").concat(dt.getDate(), "\uFF08").concat(WD[dt.getDay()], "\uFF09</span><span class=\"db\" style=\"width:").concat(Math.max(4, d.sec / mx * 38), "%\"></span><span>").concat(mins(d.sec), "\u30FB").concat(d.n, "\u554F\u30FB").concat(pct(d.ok, d.n), "</span></div>");
+    }).join('') : '<p>まだ記録がありません</p>') + '</div>';
+    h += "<div class=\"lc\"><h2>\u7DF4\u7FD2\u3054\u3068\uFF08\u3066\u3064\u3060\u3044\u306E\u91CF\u306F\u5BB6\u65CF\u306E\u65B9\u304C\u8ABF\u6574\u3067\u304D\u307E\u3059\uFF09</h2>" + ['div', 'sub', 'add'].map(function (k) {
+      var r = L.filter(function (e) {
+          return e.c === k;
+        }),
+        l = r.slice(-20),
+        o = l.filter(function (e) {
+          return e.ok;
+        }).length;
+      return "<div class=\"gr\"><b>".concat(NAME[k], "</b>\u3000\u3053\u308C\u307E\u3067 ").concat(r.length, "\u554F\u3000\u6700\u8FD120\u554F\u306E\u6B63\u89E3 ").concat(pct(o, l.length), "<div class=\"lvr\"><button data-k=\"").concat(k, "\" data-d=\"-1\">\u2212</button><span>").concat(LV[S.c[k].lv], "</span><button data-k=\"").concat(k, "\" data-d=\"1\">\uFF0B</button></div></div>");
+    }).join('') + '</div>';
+    var cnt = 0,
+      mh = '';
+    for (var i = L.length - 1; i >= 0 && cnt < 100; i--) {
+      var e = L[i];
+      if (e.ok) continue;
+      cnt++;
+      mh += "<div class=\"mr\"><b>".concat(md(e.t), " ").concat(hm(e.t), "</b>\u3000").concat(NAME[e.c], "\u3000").concat(esc(e.p), "\u3000\u3048\u3089\u3093\u3060\u6570\uFF1A").concat(e.pick.join('、'), "</div>");
+    }
+    h += "<div class=\"lc\"><h2>\u307E\u3061\u304C\u3048\u305F\u5185\u5BB9\uFF08\u65B0\u3057\u3044\u9806\u30FB\u6700\u65B0100\u4EF6\uFF09</h2>".concat(mh || '<p>まだありません</p>', "</div>");
+    $('wl').innerHTML = h;
+    $('copyMsg').textContent = '';
     rc = false;
     $('resetBtn').textContent = 'きろくを けす';
+  };
+  /* 休けい・1時間 */
+  var showRestBox = function showRestBox(title, text, go, more) {
+    $('restTitle').textContent = title;
+    $('restText').textContent = text;
+    $('restCount').textContent = '';
+    $('restGo').textContent = go;
+    $('restGo').classList.remove('pulse');
+    $('restMore').hidden = !more;
+    if (more) $('restMore').textContent = more;
+    $('rest').classList.remove('alarm');
+    $('rest').hidden = false;
+  };
+  var showRest = function showRest() {
+    showRestBox('ひと休みしましょう', 'お茶を飲んで、遠くを見て、目を休めましょう。', '休けいを おわる');
+    var left = 60;
+    $('restCount').textContent = 'あと ' + left + ' 秒';
+    clearInterval(restTimer);
+    restTimer = setInterval(function () {
+      left--;
+      if (left > 0) {
+        $('restCount').textContent = 'あと ' + left + ' 秒';
+        if (left === 10) say('あと10秒です');
+      } else if (left === 0) restEnd();else if (left % 15 === 0) {
+        chime();
+        say('休けいは おわりです。つづけましょう', 600);
+      }
+    }, 1000);
+    say('ひと休みしましょう。お茶を飲んで、目を休めましょう。');
+  };
+  var restEnd = function restEnd() {
+    $('restTitle').textContent = '休けい おわり！';
+    $('restText').textContent = '下の大きなボタンを押して、つづけましょう。';
+    $('restCount').textContent = '';
+    $('restGo').textContent = 'つづける';
+    $('restGo').classList.add('pulse');
+    $('rest').classList.add('alarm');
+    try {
+      stopMusic();
+    } catch (e) {}
+    chime();
+    say('休けいは おわりです。つづけましょう', 600);
+  };
+  var showAsk = function showAsk() {
+    sess.asking = true;
+    clearInterval(restTimer);
+    showRestBox('1時間 たちました！', 'ここで おわりますか？ もう少し やりますか？', 'もう少し やる', 'おわる');
+    chime();
+    say('1時間 たちました。ここで おわりますか？ もう少し やりますか？', 600);
+  };
+  var endSess = function endSess() {
+    var m = Math.round((Date.now() - sess.start) / 60000);
+    sess = null;
+    clearInterval(restTimer);
+    showRestBox('お疲れさまでした！', '今日は ' + m + '分 練習しました。', 'メニューへ');
+    say('お疲れさまでした。今日は ' + m + '分 練習しました。');
   };
   var $ = function $(id) {
     return document.getElementById(id);
@@ -618,12 +777,14 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
       div: blank(),
       sub: blank(),
       add: blank()
-    }
+    },
+    log: []
   };
   try {
     var o = JSON.parse(localStorage.getItem('taisaku') || 'null');
     if (o) S = Object.assign(S, o);
   } catch (e) {}
+  if (!S.log) S.log = [];
   var save = function save() {
     try {
       localStorage.setItem('taisaku', JSON.stringify(S));
@@ -678,6 +839,10 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
   window.addEventListener('resize', function () {
     if (P && !$('game').hidden) fit();
   });
+  var REST_EVERY = 15 * 60000,
+    HOUR = 60 * 60000;
+  var sess = null,
+    restTimer = null;
   $('actBtn').onclick = function () {
     return step(course !== 'div');
   };
@@ -706,6 +871,7 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
     var v = +b.dataset.n,
       ok = v === P.ans,
       cs = CS();
+    if (sess) sess.last = Date.now();
     snd(ok);
     mark(ok);
     if (ok) {
@@ -714,6 +880,7 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
         for (var i = 9; i >= 0 && outSet.size < P.n; i--) outSet.add(i);
         st = P.n;
       } else st = total();
+      addLog(true);
       if (!missed) {
         cs.ok++;
         ngRun = 0;
@@ -751,6 +918,8 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
       }
       var r = cs.wrong[P.txt];
       if (r && r.picked.indexOf(v) < 0) r.picked.push(v);
+      if (!P.pick) P.pick = [];
+      P.pick.push(v);
       save();
       draw();
       var w = why(v);
@@ -795,7 +964,103 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
     } catch (e) {}
   });
   var rc = false;
+  var WD = ['日', '月', '火', '水', '木', '金', '土'];
+  var pad = function pad(n) {
+    return (n < 10 ? '0' : '') + n;
+  };
+  var dkey = function dkey(t) {
+    var d = new Date(t);
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  };
+  var md = function md(t) {
+    var d = new Date(t);
+    return d.getMonth() + 1 + '/' + d.getDate();
+  };
+  var hm = function hm(t) {
+    var d = new Date(t);
+    return d.getHours() + ':' + pad(d.getMinutes());
+  };
+  var mins = function mins(s) {
+    return (s ? Math.max(1, Math.round(s / 60)) : 0) + '分';
+  };
+  var pct = function pct(o, n) {
+    return n ? Math.round(o / n * 100) + '%' : '―';
+  };
+  var esc = function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c];
+    });
+  };
+  $('wl').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]');
+    if (!b) return;
+    var c = S.c[b.dataset.k];
+    c.lv = Math.max(0, Math.min(2, c.lv + +b.dataset.d));
+    save();
+    rec();
+  });
+  $('copyBtn').onclick = function () {
+    var rows = S.log.filter(function (e) {
+      return !e.ok;
+    }).map(function (e) {
+      var d = new Date(e.t);
+      return d.getFullYear() + '/' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hm(e.t) + '\t' + NAME[e.c] + '\t' + e.p.replace(/ /g, '') + '\t' + e.pick.join('、');
+    });
+    var t = '日付\t練習\t問題\t選んだ答え\n' + rows.join('\n');
+    var ok = function ok() {
+      return $('copyMsg').textContent = rows.length + '件 コピーしました。Excelに 貼りつけできます';
+    };
+    var fb = function fb() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok();
+      } catch (e) {
+        $('copyMsg').textContent = 'コピーできませんでした';
+      }
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb);else fb();
+    } catch (e) {
+      fb();
+    }
+  };
+  $('restGo').onclick = function () {
+    clearInterval(restTimer);
+    $('rest').hidden = true;
+    if (!sess) {
+      $('game').hidden = true;
+      $('menu').hidden = false;
+      return;
+    }
+    if (sess.asking) {
+      sess.asking = false;
+      sess.limit += 15 * 60000;
+    }
+    sess.restAt = Date.now();
+    try {
+      bgm();
+    } catch (e) {}
+    next();
+  };
+  $('restMore').onclick = function () {
+    return endSess();
+  };
   $('recBtn').onclick = function () {
+    rec();
+    $('rec').hidden = false;
+  };
+  $('famBtn').onclick = function () {
     rec();
     $('rec').hidden = false;
   };
@@ -813,6 +1078,7 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
       sub: blank(),
       add: blank()
     };
+    S.log = [];
     save();
     rec();
   };
