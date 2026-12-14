@@ -30,16 +30,18 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <button class="mb" data-c="sub">ひきざん <small>15 − 9</small></button>
 <button class="mb" data-c="add">たしざん <small>9 + 7</small></button>
 <button id="famBtn" style="background:#fff;border-radius:999px;padding:8px 26px;font-size:22px;min-height:52px;box-shadow:0 3px 0 #c6dcee">家族の方へ：きろく</button>
-<p style="margin:0;font-size:20px;opacity:.6">12月14日 2ばん</p>
+<p style="margin:0;font-size:20px;opacity:.6">12月14日 4ばん</p>
 </div>
 
 <style>
 main{max-width:960px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:8px;padding:8px 14px 10px}
+#probTxt{display:inline-block}
 .prob button{position:absolute;top:8px;background:var(--bg);border-radius:999px;padding:4px 16px;font-size:22px;min-height:48px;font-weight:700}
-#backBtn{left:8px}#hintBtn{right:8px}
+#backBtn{left:8px}
+#hintBtn{display:block;margin:16px auto 0;background:#fff;border:6px solid #e0a800;border-radius:999px;padding:12px 70px;font-size:clamp(44px,8vw,64px);font-weight:900;box-shadow:0 6px 0 #e0a800}
 .bottom button{background:#fff;border-radius:999px;padding:4px 20px;font-size:24px;min-height:52px;box-shadow:0 3px 0 #c6dcee}
 .lv{font-size:22px}
-.prob{position:relative;text-align:center;font-weight:900;font-size:clamp(48px,min(12vw,9vh),110px);line-height:1.05;background:#fff;border-radius:28px;padding:4px 8px;box-shadow:0 4px 0 #c6dcee}
+.prob{position:relative;text-align:center;font-weight:900;font-size:clamp(56px,min(13.5vw,11vh),130px);line-height:1.05;background:#fff;border-radius:28px;padding:4px 8px;white-space:nowrap;box-shadow:0 4px 0 #c6dcee}
 .mark{position:fixed;top:0;left:0;right:0;bottom:0;z-index:4;display:none;align-items:center;justify-content:center;pointer-events:none}
 .mark.on{display:flex}
 .mark svg{width:min(80vw,70vh);height:min(80vw,70vh)}
@@ -48,7 +50,7 @@ main{max-width:960px;margin:0 auto;min-height:100%;display:flex;flex-direction:c
 .ten{background:var(--yel);border:6px solid #e0a800}
 .ones{background:#ffe3ec;border:6px solid var(--pink)}
 .all{background:#fff;border:6px solid #9bb7d4;grid-template-columns:repeat(var(--cols),var(--b));gap:calc(var(--b)*.18)}
-.cap{grid-column:1/-1;text-align:center;font-size:30px;line-height:1}
+.cap{grid-column:1/-1;text-align:center;font-size:42px;font-weight:900;line-height:1}
 .ball{width:var(--b);height:var(--b);border-radius:50%;background:var(--blue);border:4px solid #1f4f99;position:relative;transition:background .2s,transform .2s;padding:0;display:block}
 .pk{background:#ff5c8a;border-color:#c22e5b}
 .ball.out{background:#d5d9df;border-color:#a3a9b2;transform:scale(.85)}
@@ -60,25 +62,26 @@ main{max-width:960px;margin:0 auto;min-height:100%;display:flex;flex-direction:c
 .plates{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}
 .plate{background:#fff;border:6px solid #8a97a8;border-radius:40px;padding:10px 10px 34px;min-width:calc(var(--b)*2 + 40px);min-height:calc(var(--b) + 50px);display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;justify-content:center;max-width:calc(var(--b)*3 + 60px);position:relative}
 .plate.keep{border-color:var(--grn)}
-.pn{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:30px}
+.pn{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:34px;font-weight:900}
 .act{display:block;margin:0 auto;background:#fff;border:5px solid #e0a800;border-radius:999px;padding:4px 30px;font-size:30px;min-height:60px}
-.msg{text-align:center;font-size:clamp(26px,min(4.6vw,3.8vh),40px);min-height:1.4em;line-height:1.3}
+.msg{text-align:center;font-size:clamp(30px,min(6vw,4.4vh),48px);line-height:1.3}
 .msg b{color:var(--red);font-size:1.2em}
-.choices{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);flex-wrap:wrap;margin-top:auto}
-.ch{padding:0;display:flex;align-items:center;justify-content:center;line-height:1;width:clamp(100px,min(22vw,14vh),170px);height:clamp(100px,min(22vw,14vh),170px);border-radius:50%;font-size:clamp(50px,min(10vw,7vh),90px);font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.choices{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);flex-wrap:wrap}
+.ch{padding:0;display:flex;align-items:center;justify-content:center;line-height:1;width:clamp(110px,min(25vw,17vh),200px);height:clamp(110px,min(25vw,17vh),200px);border-radius:50%;font-size:clamp(60px,min(13vw,9vh),115px);font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.15)}
 .ch:nth-child(1){background:var(--sky)}.ch:nth-child(2){background:var(--yel)}.ch:nth-child(3){background:var(--pink)}
 .ch:active{transform:translateY(4px)}
 .ch:disabled{background:#d5d9df;color:#8a919c;box-shadow:none}
-.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:4px}
+.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
 .toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:var(--grn);color:#fff;font-size:40px;padding:20px 40px;border-radius:30px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
 .toast.on{opacity:1}
 </style>
 <main id="game" hidden>
-<div class="prob" id="prob"><button id="backBtn">もどる</button><span id="probTxt"></span><button id="hintBtn">ヒント</button></div>
+<div class="prob" id="prob"><button id="backBtn">もどる</button><span id="probTxt"></span></div>
+<div class="choices" id="choices"></div>
+<button id="hintBtn">ヒント</button>
 <div class="pic" id="pic"></div>
 <button class="act" id="actBtn"></button>
 <div class="msg" id="msg"></div>
-<div class="choices" id="choices"></div>
 <div class="bottom">
 <button id="recBtn">きろく</button>
 <button id="vcBtn"></button>
@@ -455,17 +458,17 @@ var SONGS = [
     var d = done();
     if (course === 'div') {
       if (d) return ['ひとつの おさらに いくつ？', 'ひとつの おさらに いくつ？'];
-      if (st === 0) return ["".concat(P.b, "\u307E\u3044\u306E \u304A\u3055\u3089\u306B \u304F\u3070\u308D\u3046"), "".concat(P.a, "\u3053\u3092 ").concat(P.b, "\u307E\u3044\u306E \u304A\u76BF\u306B\u3001\u304A\u306A\u3058\u6570\u305A\u3064 \u304F\u3070\u308D\u3046")];
-      return ["\u3044\u307E ".concat(st, "\u3053\u305A\u3064 \u304F\u3070\u3063\u305F"), null];
+      if (st === 0) return ['', "".concat(P.a, "\u3053\u3092 ").concat(P.b, "\u307E\u3044\u306E \u304A\u76BF\u306B\u3001\u304A\u306A\u3058\u6570\u305A\u3064 \u304F\u3070\u308D\u3046")];
+      return ['', null];
     }
     if (course === 'sub') {
       if (d) return ["\u306E\u3053\u308A\u306E <b>".concat(10 - P.n, "</b> \u3068 <b>").concat(P.x, "</b> \u3092 \u3042\u308F\u305B\u308B\u3068\uFF1F"), "\u306E\u3053\u308A\u306E ".concat(10 - P.n, " \u3068 ").concat(P.x, " \u3092 \u3042\u308F\u305B\u308B\u3068\uFF1F")];
-      if (st === 0) return ["\u304D\u3044\u308D\u306E \u306F\u3053\u304B\u3089 ".concat(P.n, "\u3053 \u3068\u308D\u3046"), "\u304D\u3044\u308D\u306E \u7BB1\u304B\u3089 ".concat(P.n, "\u3053 \u3068\u308D\u3046")];
-      return ["\u3044\u307E ".concat(st, "\u3053 \u3068\u3063\u305F"), null];
+      if (st === 0) return ['', "\u304D\u3044\u308D\u306E \u7BB1\u304B\u3089 ".concat(P.n, "\u3053 \u3068\u308D\u3046")];
+      return ['', null];
     }
     if (d) return ["<b>10</b> \u3068 <b>".concat(P.b - P.need, "</b> \u3092 \u3042\u308F\u305B\u308B\u3068\uFF1F"), "10 \u3068 ".concat(P.b - P.need, " \u3092 \u3042\u308F\u305B\u308B\u3068\uFF1F")];
-    if (st === 0) return ["\u30D4\u30F3\u30AF\u306E \u7389\u3092 ".concat(P.need, "\u3053 \u3046\u3064\u3057\u3066 10\u306B \u3057\u3088\u3046"), "\u30D4\u30F3\u30AF\u306E \u7389\u3092 ".concat(P.need, "\u3053 \u3046\u3064\u3057\u3066\u300110\u306B \u3057\u3088\u3046")];
-    return ["\u3044\u307E ".concat(st, "\u3053 \u3046\u3064\u3057\u305F"), null];
+    if (st === 0) return ['', "\u30D4\u30F3\u30AF\u306E \u7389\u3092 ".concat(P.need, "\u3053 \u3046\u3064\u3057\u3066\u300110\u306B \u3057\u3088\u3046")];
+    return ['', null];
   };
   var drawPic = function drawPic() {
     var pic = $('pic'),
@@ -510,11 +513,19 @@ var SONGS = [
     }
   };
   var fit = function fit() {
+    var pt = $('probTxt'),
+      pb = $('prob');
+    pt.style.fontSize = '';
+    var f = parseFloat(getComputedStyle(pt).fontSize);
+    while (pt.offsetWidth > pb.clientWidth - 2 * 120 && f > 40) {
+      f -= 4;
+      pt.style.fontSize = f + 'px';
+    }
     var pic = $('pic'),
       H = window.innerHeight,
       de = document.documentElement;
-    var b = course === 'div' ? 66 : 86;
-    var ch = $('choices');
+    var b = course === 'div' ? 80 : 90;
+    var ch = $('msg');
     for (; b >= 20; b -= 3) {
       pic.style.setProperty('--b', b + 'px');
       if (ch.getBoundingClientRect().bottom + (window.pageYOffset || 0) <= H - 6) break;
@@ -526,7 +537,7 @@ var SONGS = [
     $('vcBtn').textContent = S.voice ? 'こえ：あり' : 'こえ：なし';
     $('sndBtn').textContent = S.snd ? 'おと：あり' : 'おと：なし';
     $('bgmBtn').textContent = S.bgm ? '♪ 音楽：あり' : '♪ 音楽：なし';
-    $('hintBtn').style.visibility = cs.lv > 0 && !picOn() ? 'visible' : 'hidden';
+    $('hintBtn').hidden = !(cs.lv > 0 && !picOn() && !locked);
     var on = picOn();
     $('pic').hidden = !on;
     if (on) drawPic();
@@ -612,7 +623,8 @@ var SONGS = [
       restAt: now,
       last: now,
       limit: HOUR,
-      asking: false
+      asking: false,
+      up: {}
     };
     try {
       unlock();
@@ -885,7 +897,8 @@ var SONGS = [
         cs.ok++;
         ngRun = 0;
         okRun++;
-        if (okRun >= 5 && cs.lv < 2) {
+        if (okRun >= 10 && cs.lv < 2 && sess && !sess.up[course]) {
+          sess.up[course] = true;
           cs.lv++;
           okRun = 0;
           setTimeout(function () {
@@ -923,7 +936,8 @@ var SONGS = [
       save();
       draw();
       var w = why(v);
-      $('msg').innerHTML = w + '<br>' + guideText()[0];
+      var g = guideText()[0];
+      $('msg').innerHTML = w + (g ? '<br>' + g : '');
       fit();
       say(w + '　' + guideText()[1], 900);
     }
