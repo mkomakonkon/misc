@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <button class="mb" data-c="sub">ひきざん <small>15 − 9</small></button>
 <button class="mb" data-c="add">たしざん <small>9 + 7</small></button>
 <button id="famBtn" style="background:#fff;border-radius:999px;padding:8px 26px;font-size:22px;min-height:52px;box-shadow:0 3px 0 #c6dcee">家族の方へ：きろく</button>
-<p style="margin:0;font-size:20px;opacity:.6">12月14日 4ばん</p>
+<p style="margin:0;font-size:20px;opacity:.6">12月16日 3ばん</p>
 </div>
 
 <style>
@@ -60,12 +60,18 @@ main{max-width:960px;margin:0 auto;min-height:100%;display:flex;flex-direction:c
 .ball.gone{visibility:hidden}
 .ball.keep{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--grn)}
 .plates{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;width:100%}
-.plate{background:#fff;border:6px solid #8a97a8;border-radius:40px;padding:10px 10px 34px;min-width:calc(var(--b)*2 + 40px);min-height:calc(var(--b) + 50px);display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;justify-content:center;max-width:calc(var(--b)*3 + 60px);position:relative}
+.plate{background:#fff;border:6px solid #8a97a8;border-radius:40px;padding:10px 10px 42px;min-width:calc(var(--b)*2 + 40px);min-height:calc(var(--b) + 50px);display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;justify-content:center;max-width:calc(var(--b)*3 + 60px);position:relative}
 .plate.keep{border-color:var(--grn)}
+.plate.next{border-color:#e0a800;background:#fff6cc;animation:pn 1s infinite alternate}@keyframes pn{to{box-shadow:0 0 0 8px rgba(224,168,0,.35)}}
+.all button.ball{cursor:pointer}
 .pn{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:34px;font-weight:900}
 .act{display:block;margin:0 auto;background:#fff;border:5px solid #e0a800;border-radius:999px;padding:4px 30px;font-size:30px;min-height:60px}
 .msg{text-align:center;font-size:clamp(30px,min(6vw,4.4vh),48px);line-height:1.3}
 .msg b{color:var(--red);font-size:1.2em}
+.ask{display:inline-block;white-space:nowrap;font-size:clamp(44px,min(8.5vw,6.5vh),76px);font-weight:900;line-height:1.15}
+.dot{display:inline-block;width:.85em;height:.85em;border-radius:50%;background:var(--blue);border:.08em solid #1f4f99;box-shadow:0 0 0 .06em #fff,0 0 0 .14em var(--grn);vertical-align:-.08em;margin:0 .1em}
+.eq{display:inline-block;white-space:nowrap;font-size:clamp(56px,min(12vw,8.5vh),110px);font-weight:900;line-height:1.1}.eq b{font-size:1em}
+.eq i{font-style:normal;display:inline-block;min-width:1.1em;padding:0 .12em;border-radius:.25em;color:#fff}.cb{background:var(--blue)}.cp{background:#ff5c8a}
 .choices{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);flex-wrap:wrap}
 .ch{padding:0;display:flex;align-items:center;justify-content:center;line-height:1;width:clamp(110px,min(25vw,17vh),200px);height:clamp(110px,min(25vw,17vh),200px);border-radius:50%;font-size:clamp(60px,min(13vw,9vh),115px);font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.15)}
 .ch:nth-child(1){background:var(--sky)}.ch:nth-child(2){background:var(--yel)}.ch:nth-child(3){background:var(--pink)}
@@ -458,43 +464,47 @@ var SONGS = [
     var d = done();
     if (course === 'div') {
       if (d) return ['ひとつの おさらに いくつ？', 'ひとつの おさらに いくつ？'];
-      if (st === 0) return ['', "".concat(P.a, "\u3053\u3092 ").concat(P.b, "\u307E\u3044\u306E \u304A\u76BF\u306B\u3001\u304A\u306A\u3058\u6570\u305A\u3064 \u304F\u3070\u308D\u3046")];
+      if (outSet.size === 0) return ['', "\u3046\u3048\u306E \u305F\u307E\u3092 \u30BF\u30C3\u30C1\u3057\u3066\u3001".concat(P.b, "\u307E\u3044\u306E \u304A\u3055\u3089\u306B \u304F\u3070\u308D\u3046")];
       return ['', null];
     }
     if (course === 'sub') {
-      if (d) return ["\u306E\u3053\u308A\u306E <b>".concat(10 - P.n, "</b> \u3068 <b>").concat(P.x, "</b> \u3092 \u3042\u308F\u305B\u308B\u3068\uFF1F"), "\u306E\u3053\u308A\u306E ".concat(10 - P.n, " \u3068 ").concat(P.x, " \u3092 \u3042\u308F\u305B\u308B\u3068\uFF1F")];
+      if (d) return ['<span class="ask">のこった <span class="dot"></span> は いくつ？</span>', 'のこった たまは、いくつ？'];
       if (st === 0) return ['', "\u304D\u3044\u308D\u306E \u7BB1\u304B\u3089 ".concat(P.n, "\u3053 \u3068\u308D\u3046")];
       return ['', null];
     }
-    if (d) return ["<b>10</b> \u3068 <b>".concat(P.b - P.need, "</b> \u3092 \u3042\u308F\u305B\u308B\u3068\uFF1F"), "10 \u3068 ".concat(P.b - P.need, " \u3092 \u3042\u308F\u305B\u308B\u3068\uFF1F")];
-    if (st === 0) return ['', "\u30D4\u30F3\u30AF\u306E \u7389\u3092 ".concat(P.need, "\u3053 \u3046\u3064\u3057\u3066\u300110\u306B \u3057\u3088\u3046")];
+    if (d) return ['<span class="ask">ぜんぶで いくつ？</span>', 'たまは、ぜんぶで いくつ？'];
+    if (st === 0) return ['', "\u30D4\u30F3\u30AF\u306E \u305F\u307E\u3092 ".concat(P.need, "\u3053 \u3046\u3064\u3057\u3066\u300110\u306B \u3057\u3088\u3046")];
     return ['', null];
   };
   var drawPic = function drawPic() {
     var pic = $('pic'),
       d = done();
     if (course === 'div') {
-      var left = P.a - st * P.b;
-      var cols = Math.min(P.a, 10);
+      var dn = outSet.size,
+        cols = Math.min(P.a, 10),
+        nx = dn % P.b;
+      var cnt = function cnt(j) {
+        return Math.floor(dn / P.b) + (j < nx ? 1 : 0);
+      };
       pic.innerHTML = "<div class=\"box all\" style=\"--cols:".concat(cols, "\">").concat(Array.from({
         length: P.a
       }, function (_, i) {
-        return "<span class=\"ball".concat(i < left ? '' : ' gone', "\"></span>");
-      }).join(''), "<div class=\"cap\">\u305C\u3093\u3076 ").concat(P.a, "\u3053</div></div>") + "<div class=\"plates\">".concat(Array.from({
+        return "<button class=\"ball".concat(outSet.has(i) ? ' gone' : '', "\" data-i=\"").concat(i, "\" aria-label=\"\u305F\u307E\"></button>");
+      }).join(''), "<div class=\"cap\">\u306E\u3053\u308A ").concat(P.a - dn, "\u3053</div></div>") + "<div class=\"plates\">".concat(Array.from({
         length: P.b
-      }, function () {
-        return "<div class=\"plate".concat(d ? ' keep' : '', "\">").concat(Array.from({
-          length: st
+      }, function (_, j) {
+        return "<div class=\"plate".concat(d ? ' keep' : !locked && j === nx ? ' next' : '', "\">").concat(Array.from({
+          length: cnt(j)
         }, function () {
           return '<span class="ball"></span>';
-        }).join(''), "<div class=\"pn\">").concat(st ? st + 'こ' : '', "</div></div>");
+        }).join(''), "<div class=\"pn\">").concat(cnt(j) ? cnt(j) + 'こ' : '', "</div></div>");
       }).join(''), "</div>");
     } else if (course === 'sub') {
       pic.innerHTML = "<div class=\"box ten\" id=\"ten\">".concat(Array.from({
         length: 10
       }, function (_, i) {
         return "<button class=\"ball".concat(outSet.has(i) ? ' out' : d ? ' keep' : '', "\" data-i=\"").concat(i, "\" aria-label=\"\u305F\u307E\"></button>");
-      }).join(''), "<div class=\"cap\">10</div></div>") + "<div class=\"box ones\">".concat(Array.from({
+      }).join(''), "<div class=\"cap\">").concat(10 - outSet.size, "</div></div>") + "<div class=\"box ones\">".concat(Array.from({
         length: P.x
       }, function () {
         return "<span class=\"ball pk".concat(d ? ' keep' : '', "\"></span>");
@@ -508,7 +518,7 @@ var SONGS = [
       }).join(''), "<div class=\"cap\">").concat(P.a + st, "</div></div>") + "<div class=\"box ones\" id=\"ones\">".concat(Array.from({
         length: P.b
       }, function (_, i) {
-        return "<button class=\"ball pk".concat(i < st ? ' gone' : '', "\" aria-label=\"\u305F\u307E\"></button>");
+        return "<button class=\"ball pk".concat(i < st ? ' gone' : d ? ' keep' : '', "\" aria-label=\"\u305F\u307E\"></button>");
       }).join(''), "<div class=\"cap\">").concat(rest, "</div></div>");
     }
   };
@@ -541,10 +551,10 @@ var SONGS = [
     var on = picOn();
     $('pic').hidden = !on;
     if (on) drawPic();
-    $('actBtn').hidden = !on || done() || locked;
+    $('actBtn').hidden = !on || done() || locked || course === 'div';
     $('actBtn').textContent = course === 'div' ? '1こずつ くばる' : course === 'sub' ? "".concat(P.n, "\u3053 \u307E\u3068\u3081\u3066 \u3068\u308B") : '10に する';
     var m = on ? guideText()[0] : '';
-    if (locked) m = "".concat(P.txt.replace('？', ''), "<b>").concat(P.ans, "</b>");
+    if (locked) m = "<span class=\"eq\">".concat(P.txt.replace('？', ''), "<b>").concat(P.ans, "</b></span>");
     $('msg').innerHTML = m;
     fit();
   };
@@ -582,6 +592,45 @@ var SONGS = [
     draw();
     var cnt = course === 'div' ? "".concat(st, "\u3053\u305A\u3064") : "".concat(st);
     if (done()) say(all && course !== 'div' ? guideText()[1] : cnt + '。　' + guideText()[1]);else say(cnt);
+  };
+  var deal = function deal(btn) {
+    var i = +btn.dataset.i;
+    if (anim || outSet.has(i) || done()) return;
+    var j = outSet.size % P.b,
+      plate = document.querySelectorAll('.plate')[j];
+    if (!plate) return;
+    var r1 = btn.getBoundingClientRect(),
+      r2 = plate.getBoundingClientRect();
+    var c = document.createElement('span');
+    c.className = 'ball fly';
+    c.style.cssText = "position:fixed;left:".concat(r1.left, "px;top:").concat(r1.top, "px;width:").concat(r1.width, "px;height:").concat(r1.height, "px;z-index:5;margin:0;transition:transform .7s ease-in-out;-webkit-transition:-webkit-transform .7s ease-in-out");
+    document.body.appendChild(c);
+    btn.classList.add('gone');
+    anim = true;
+    if (S.snd) {
+      try {
+        unlock();
+        sfxTone(660, 0, .12, 'sine', .15);
+      } catch (e) {}
+    }
+    c.getBoundingClientRect();
+    var tf = "translate(".concat(r2.left + r2.width / 2 - r1.left - r1.width / 2, "px,").concat(r2.top + r2.height / 2 - r1.top - r1.height / 2, "px)");
+    c.style.webkitTransform = tf;
+    c.style.transform = tf;
+    setTimeout(function () {
+      if (c.parentNode) c.parentNode.removeChild(c);
+      anim = false;
+      if (locked) return;
+      outSet.add(i);
+      st = Math.floor(outSet.size / P.b);
+      draw();
+      if (S.snd) {
+        try {
+          sfxTone(880, 0, .15, 'sine', .15);
+        } catch (e) {}
+      }
+      if (outSet.size % P.b === 0) say(done() ? "".concat(st, "\u3053\u305A\u3064\u3002\u3000\u3072\u3068\u3064\u306E \u304A\u3055\u3089\u306B \u3044\u304F\u3064\uFF1F") : "".concat(st, "\u3053\u305A\u3064"));
+    }, 750);
   };
   var mark = function mark(ok) {
     var m = $('mark');
@@ -862,6 +911,10 @@ var SONGS = [
     if (locked) return;
     var b = e.target.closest('button.ball');
     if (!b) return;
+    if (course === 'div') {
+      deal(b);
+      return;
+    }
     if (course === 'sub') {
       var i = +b.dataset.i;
       if (outSet.has(i) || outSet.size >= P.n) return;
@@ -869,6 +922,7 @@ var SONGS = [
       step(false);
     } else if (course === 'add' && !b.classList.contains('gone')) step(false);
   });
+  var anim = false;
   $('hintBtn').onclick = function () {
     hint = true;
     draw();
@@ -892,6 +946,7 @@ var SONGS = [
         for (var i = 9; i >= 0 && outSet.size < P.n; i--) outSet.add(i);
         st = P.n;
       } else st = total();
+      if (course === 'div') for (var _i = 0; _i < P.a; _i++) outSet.add(_i);
       addLog(true);
       if (!missed) {
         cs.ok++;
