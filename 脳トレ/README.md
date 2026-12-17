@@ -31,7 +31,9 @@
   <img src="https://raw.githubusercontent.com/mkomakonkon/misc/main/脳トレ/picture/手書き計算.png" width="400">
 </a>
 
+
 算数の練習<br>
 <a href="https://mkomakonkon.github.io/misc/脳トレ/V12_算数の練習_スマホ.html">
   <img src="https://github.com/mkomakonkon/misc/blob/main/脳トレ/picture/算数の練習_スマホ.png" width="400">
 </a>
+
